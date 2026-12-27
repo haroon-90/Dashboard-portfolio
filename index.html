@@ -1,291 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="This is just a portfolio dashboard designed and developed for practice only">
+    <meta name="description" content="M. Haroon Nawaz — Frontend Developer portfolio dashboard with zero-scroll 3D card-flip views, live project showcases, and responsive multi-theme UI.">
+    <meta property="og:title" content="Dashboard — M. Haroon Nawaz">
+    <meta property="og:description" content="This is just a portfolio dashboard designed and developed for practice only">
     <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
-    <link rel="stylesheet" href="style2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
     <title>Dashboard</title>
 </head>
 
 <body>
-    <div class="grid">
-        <nav>
-            <ul>
-                <li id="home">Home</li>
-                <li id="skills">Skills</li>
-                <li id="contact">Contact</li>
-                <li id="about">About us</li>
-                <li id="theme"><select id="themeSelector">
-                        <option value="ocean">Ocean Blue</option>
-                        <option value="autumn">Autumn Vibes</option>
-                        <option value="green">Greeny Nature</option>
-                        <option value="purple">Purple Galaxy</option>
-                        <option value="dark">Dark Modern</option>
-                    </select>
-                </li>
-            </ul>
-        </nav>
-        <aside>
-            <h1>Portfolio</h1>
-            <h3>Projects</h3>
-            <ul>
-                <li>OneNest</li>
-                <li>BoloToh</li>
-                <li>QuickQuiz</li>
-                <li>Portfolio</li>
-                <li>Taskify</li>
-                <li>Weather App</li>
-                <li>E-Commerce</li>
-            </ul>
-        </aside>
-        <main></main>
-        <footer>&copy; M. Haroon Nawaz | All right reserved</footer>
+    <!-- Ambient architectural backdrop -->
+    <div class="ambient-stage" aria-hidden="true">
+        <div class="ambient-orb ambient-orb-a"></div>
+        <div class="ambient-orb ambient-orb-b"></div>
+        <div class="ambient-grid"></div>
     </div>
-    <script>
-        const main = document.querySelector('main');
 
-        // Helper function for smooth fade-in animation
-        // function animateMainContent(newHTML) {
-        //     main.style.opacity = 0;
-        //     setTimeout(() => {
-        //         main.innerHTML = newHTML;
-        //         main.style.opacity = 0;
-        //         setTimeout(() => {
-        //             main.style.transition = 'opacity 0.4s';
-        //             main.style.opacity = 1;
-        //         }, 10);
-        //     }, 200);
-        // }
-        function animateMainContent(newHTML) {
-            main.style.transform = 'rotateY(180deg)';
-            setTimeout(() => {
-                main.innerHTML = newHTML;
-                main.style.transition = ' transform 1s';
-                main.style.transform = 'rotateY(0deg)';
-            }, 300);
-        }
-
-        window.onload = main_home;
-        document.querySelector('#home').addEventListener('click', main_home);
-
-        function main_home() {
-            animateMainContent(`<div class="content profile">
-                <img class='profilepic' src="profile2.jpg" alt="profile pic">
-                <div>
-                    <h2>M. Haroon Nawaz</h2>
-                    <span>frontend Developer</span>
-                </div>
+    <!-- Full-Viewport Zero-Scroll Dashboard Shell -->
+    <div class="dash-shell">
+        <!-- Left Sidebar (Desktop/Tablet fixed, Mobile slide-out drawer) -->
+        <aside class="dash-sidebar" id="dashSidebar" aria-label="Dashboard navigation">
+            <div class="sidebar-top">
+                <button type="button" class="brand-mark" data-nav="home">Haroon Nawaz</button>
+                <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
             </div>
-            <div class="content about">
-                <span>
-                    Hello! I'm a passionate web developer with a strong foundation in both design and code. I specialize
-                    in creating intuitive, responsive websites and applications that provide exceptional user
-                    experiences.
-                </span>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">Sections</p>
+                <nav class="sidebar-nav" aria-label="Main sections">
+                    <button type="button" class="sidebar-item is-active" data-nav="home">
+                        <span class="sidebar-item-title">Home</span>
+                        <span class="sidebar-item-idx tabular">01</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-nav="skills">
+                        <span class="sidebar-item-title">Skills</span>
+                        <span class="sidebar-item-idx tabular">02</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-nav="about">
+                        <span class="sidebar-item-title">About</span>
+                        <span class="sidebar-item-idx tabular">03</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-nav="contact">
+                        <span class="sidebar-item-title">Contact</span>
+                        <span class="sidebar-item-idx tabular">04</span>
+                    </button>
+                </nav>
             </div>
-            <div class="content contact">
-                <span>Contact me at:</span>
-                <span>Email: roliaharoon2@gmail.com</span>
-                <span>Phone: +92 300 9530640</span>
+
+            <div class="sidebar-section sidebar-projects-wrap">
+                <p class="sidebar-label">Projects</p>
+                <nav class="sidebar-projects" id="sidebarProjects" aria-label="Portfolio projects"></nav>
             </div>
-            <div class="content location">
-                <span>Location:</span>
-                <span>Kotla Arab Ali Khan,</span>
-                <span>punjab, Pakistan</span>
-            </div>`);
-        }
 
-        document.querySelector('#skills').addEventListener('click', () => {
-            animateMainContent(`
-                <div class="content skill_heading">
-                    <h1>Skills</h1>
+            <div class="sidebar-bottom">
+                <div class="theme-control">
+                    <span class="sidebar-label">Theme</span>
+                    <div class="theme-swatches" id="themeButtons" role="group" aria-label="Color theme">
+                        <button type="button" class="theme-swatch is-active" data-theme-value="dark" aria-pressed="true" title="Dark Modern">
+                            <span class="swatch-dot" style="--sw:#3b82f6; --sw-bg:#121216;"></span>
+                        </button>
+                        <button type="button" class="theme-swatch" data-theme-value="ocean" aria-pressed="false" title="Ocean Blue">
+                            <span class="swatch-dot" style="--sw:#38bdf8; --sw-bg:#0b1e33;"></span>
+                        </button>
+                        <button type="button" class="theme-swatch" data-theme-value="autumn" aria-pressed="false" title="Autumn Vibes">
+                            <span class="swatch-dot" style="--sw:#f97316; --sw-bg:#1e1310;"></span>
+                        </button>
+                        <button type="button" class="theme-swatch" data-theme-value="green" aria-pressed="false" title="Greeny Nature">
+                            <span class="swatch-dot" style="--sw:#22c55e; --sw-bg:#0e1e15;"></span>
+                        </button>
+                        <button type="button" class="theme-swatch" data-theme-value="purple" aria-pressed="false" title="Purple Galaxy">
+                            <span class="swatch-dot" style="--sw:#a855f7; --sw-bg:#150d23;"></span>
+                        </button>
+                    </div>
                 </div>
-                <div class="content skills1">
-                    <h2>Frontend Skills</h2>
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>React</li>
-                        <li>Tailwindcss</li>
-                    </ul>
+                <p class="sidebar-foot">&copy; M. Haroon Nawaz</p>
+            </div>
+        </aside>
+
+        <!-- Scrim for mobile drawer -->
+        <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+        <!-- Right Workspace Column -->
+        <div class="dash-main">
+            <!-- Top Header Bar (Clean 3-Zone Contract) -->
+            <header class="dash-header">
+                <div class="header-left">
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="dashSidebar">
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                    </button>
+                    <p class="breadcrumb" id="breadcrumb" aria-live="polite">
+                        <span class="crumb-root">Dashboard</span>
+                        <span class="crumb-sep" aria-hidden="true">/</span>
+                        <span class="crumb-current" id="crumbCurrent">Home</span>
+                    </p>
                 </div>
-                <div class="content skills2">
-                    <h2>Backend Skills</h2>
-                    <ul>
-                        <li>Node.js</li>
-                        <li>Express.js</li>
-                        <li>MongoDB</li>
-                        <li>Python</li>
-                        <li>C++</li>
-                    </ul>
-                </div>`);
-        });
 
-        document.querySelector('#contact').addEventListener('click', () => {
-            animateMainContent('<div class="content contact_heading"><span>Contact Information</span></div><div class="content email"><span>Email: roliaharoon2@gmail.com</span></div><div class="content phone"><span>Phone: +92 300 9530640</span></div>');
-        });
+                <nav class="top-nav" aria-label="Quick navigation">
+                    <button type="button" class="top-link is-active" data-nav="home">Home</button>
+                    <button type="button" class="top-link" data-nav="project" data-project-idx="0">Projects</button>
+                    <button type="button" class="top-link" data-nav="skills">Skills</button>
+                    <button type="button" class="top-link" data-nav="about">About</button>
+                </nav>
 
-        document.querySelector('#about').addEventListener('click', () => {
-            animateMainContent('<div class="content about_heading"><span>About us</span></div><div class="content aboutus"><span>Hello! I amm a passionate web developer with a strong foundation in both design and code. I specialize in creating intuitive, responsive websites and applications that provide exceptional user experiences. With expertise in React, Tailwind CSS, and modern JavaScript, I bring creativity and technical precision to every project. I love collaborating with teams to build products that solve real-world problems.</span></div>');
-        });
+                <div class="header-right">
+                    <button type="button" class="btn-primary btn-sm" data-nav="contact">Contact</button>
+                </div>
+            </header>
 
-        const projects = [
-            {
-                id: 1,
-                title: 'OneNest | All-in-one digital hub',
-                description: 'OneNest is your all-in-one digital hub designed for simplicity, speed, and productivity. Whether you have a student, developer, or productivity geek, OneNest brings together the tools you need — all in one place.',
-                image: 'onenest.png',
-                tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS', 'AI API'],
-                demoLink: 'https://haroon-90.github.io/OneNest/',
-                codeLink: 'https://github.com/haroon-90/OneNest',
-            },
-            {
-                id: 2,
-                title: 'BoloToh | AI Chatbot',
-                description: 'BoloToh is a fun and creative web app where your words turn into magic! Just share a few things about yourself — like your name, age, favorite color, or your mood — and BoloToh will create a personalized Poem, Motivation, Roast, Story, Introduction, AI Advice',
-                image: 'bolotoh.png',
-                tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS', 'AI API'],
-                demoLink: 'https://haroon-90.github.io/BoloToh/',
-                codeLink: 'https://github.com/haroon-90/BoloToh',
-            },
-            {
-                id: 3,
-                title: 'QuickQuiz | AI Quiz Generator',
-                description: 'QuickQuiz is an innovative AI Quiz Generator that allows users to create customized multiple-choice quizzes on any topic. Simply input a topic, and the AI will generate a quiz with questions and answers. Users can then take the quiz and receive instant feedback upon submission.',
-                image: 'quickquiz.png',
-                tags: ['HTML', 'CSS', 'JavaScript', 'AI API'],
-                demoLink: 'https://haroon-90.github.io/QuickQuiz/',
-                codeLink: 'https://github.com/haroon-90/QuickQuiz',
-            },
-            {
-                id: 4,
-                title: 'Portfolio Website',
-                description: 'A responsive portfolio website built with React and Tailwind CSS. Features smooth scrolling, responsive design, and contact form functionality.',
-                image: 'portfolio.png',
-                tags: ['HTML', 'CSS', 'JavaScript'],
-                demoLink: 'https://haroon90.w3spaces.com/',
-                codeLink: 'https://github.com/haroon-90/Portfolio',
-            },
-            {
-                id: 5,
-                title: 'Taskify | TO-DO List App',
-                description: 'A React-based To-Do List application that allows users to add, edit, mark as complete, and delete tasks. This project demonstrates fundamental React concepts and state management for creating interactive user interfaces.',
-                image: 'taskify.png',
-                tags: ['React', 'JavaScript', 'CSS', 'React', 'Tailwind CSS'],
-                demoLink: 'https://haroon-90.github.io/To-Do-React/',
-                codeLink: 'https://github.com/haroon-90/To-Do-React',
-            },
-            {
-                id: 6,
-                title: 'Weather App',
-                description: 'This is a sleek and responsive Weather App built using HTML, CSS, and JavaScript. It fetches weather data from an API based on user input, providing current weather conditions, temperature, and other relevant information. The design is fully responsive, ensuring a smooth user experience across all devices.',
-                image: 'weatherapp.png',
-                tags: ['HTML', 'CSS', 'JavaScript', 'weather API'],
-                demoLink: 'https://haroon-90.github.io/Weather-App/',
-                codeLink: 'https://github.com/haroon-90/Weather-App',
-            },
-            {
-                id: 7,
-                title: 'E-Commerce Website',
-                description: 'The Sweet Tooth Bakery website is a visually appealing, user-friendly frontend design created using HTML and CSS.This project showcases a sleek, modern design for a bakery, highlighting their delicious offerings in an attractive and organized layout.The website focuses on simplicity,elegance, and functionality, making it easy for visitors to browse the bakery products, learn about the bakery story, and get in touch.',
-                image: 'bakery.png',
-                tags: ['HTML', 'CSS', 'JavaScript'],
-                demoLink: 'https://haroon-90.github.io/Sweet-Tooth-Bakery/',
-                codeLink: 'https://github.com/haroon-90/Sweet-Tooth-Bakery',
-            },
-        ];
+            <!-- True 3D Flip Stage (Zero-scroll active view container) -->
+            <main class="dash-stage" id="dashStage">
+                <div class="stage-perspective">
+                    <div class="stage-flipper" id="stageFlipper">
+                        <section class="stage-face stage-face-a is-active" id="faceA" aria-label="Active dashboard panel"></section>
+                        <section class="stage-face stage-face-b" id="faceB" aria-hidden="true" aria-label="Incoming dashboard panel"></section>
+                    </div>
+                </div>
+            </main>
 
-        document.querySelectorAll('aside ul li').forEach((li, idx) => {
-            if (idx < projects.length) {
-                li.addEventListener('click', () => {
-                    const p = projects[idx];
-                    animateMainContent(`
-                        <div class="content project">
-                            <h2>${p.title}</h2>
-                            <img class='projectimg' src="${p.image}" alt="${p.title}">
-                            <p>${p.description}</p>
-                            <p><strong>Technologies Used:</strong> ${p.tags.join(' , ')}</p>
-                            <div style="display:flex; gap:1em; margin-top:1em;">
-                                <a href="${p.demoLink}" target="_blank">
-                                    <button style="padding:0.5em 1em;border:none;border-radius:5px;background:#4caf50;color:#fff;cursor:pointer;">Live Demo</button>
-                                </a>
-                                <a href="${p.codeLink}" target="_blank">
-                                    <button style="padding:0.5em 1em;border:none;border-radius:5px;background:#2196f3;color:#fff;cursor:pointer;">Source Code</button>
-                                </a>
-                            </div>
-                        </div>
-                    `);
-                });
-            }
-        });
+            <!-- Compact Bottom Bar (Desktop quiet footer / Mobile tab bar) -->
+            <footer class="dash-footer">
+                <span class="footer-note">M. Haroon Nawaz · Frontend Developer</span>
+                <div class="footer-actions">
+                    <button type="button" class="footer-btn" id="prevViewBtn" aria-label="Previous panel">Prev</button>
+                    <span class="footer-pos tabular" id="footerPos">01 / 04</span>
+                    <button type="button" class="footer-btn" id="nextViewBtn" aria-label="Next panel">Next</button>
+                </div>
+            </footer>
+        </div>
+    </div>
 
-        main.style.transform = 'rotateY(0deg)';
-        main.style.transition = 'all 1s';
-        const themes = {
-            ocean: {
-                "--bg-black": "#001f3f",
-                "--bg-blue": "#0074D9",
-                "--bg-blue-hover": "#005fa3",
-                "--bg-blue-dark": "#004080",
-                "--bg-grid": "#7FDBFF",
-                "--bg-content": "#39CCCC",
-                "--text-white": "#ffffff",
-                "--nav-blue": "#001f3f"
-            },
-            autumn: {
-                "--bg-black": "#3E2723",
-                "--bg-blue": "#BF360C",
-                "--bg-blue-hover": "#D84315",
-                "--bg-blue-dark": "#4E342E",
-                "--bg-grid": "#FF7043",
-                "--bg-content": "#FFAB91",
-                "--text-white": "#fff3e0",
-                "--nav-blue": "#5D4037"
-            },
-            green: {
-                "--bg-black": "#1B5E20",
-                "--bg-blue": "#388E3C",
-                "--bg-blue-hover": "#2E7D32",
-                "--bg-blue-dark": "#1B5E20",
-                "--bg-grid": "#A5D6A7",
-                "--bg-content": "#66BB6A",
-                "--text-white": "#f1f8e9",
-                "--nav-blue": "#2E7D32"
-            },
-            purple: {
-                "--bg-black": "#2C003E",
-                "--bg-blue": "#7B1FA2",
-                "--bg-blue-hover": "#6A1B9A",
-                "--bg-blue-dark": "#4A148C",
-                "--bg-grid": "#CE93D8",
-                "--bg-content": "#BA68C8",
-                "--text-white": "#f3e5f5",
-                "--nav-blue": "#6A1B9A"
-            },
-            dark: {
-                "--bg-black": "#121212",
-                "--bg-blue": "#1E1E2F",
-                "--bg-blue-hover": "#27293D",
-                "--bg-blue-dark": "#20202F",
-                "--bg-grid": "#2D2D44",
-                "--bg-content": "#3A3A5C",
-                "--text-white": "#EAEAEA",
-                "--nav-blue": "#1E1E2F"
-            }
-        };
+    <!-- Mobile Bottom Tab Bar (Thumb Navigation) -->
+    <nav class="mobile-tabs" aria-label="Mobile section tabs">
+        <button type="button" class="mobile-tab is-active" data-nav="home">Home</button>
+        <button type="button" class="mobile-tab" data-nav="project" data-project-idx="0">Projects</button>
+        <button type="button" class="mobile-tab" data-nav="skills">Skills</button>
+        <button type="button" class="mobile-tab" data-nav="about">About</button>
+        <button type="button" class="mobile-tab" data-nav="contact">Contact</button>
+    </nav>
 
-        document.getElementById("themeSelector").addEventListener("change", function () {
-            const selectedTheme = themes[this.value];
-            for (const variable in selectedTheme) {
-                document.documentElement.style.setProperty(variable, selectedTheme[variable]);
-            }
-        });
+    <!-- Fullscreen High-Res Screenshot Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+        <div class="lightbox-frame">
+            <div class="lightbox-head">
+                <h2 class="lightbox-title" id="lightboxTitle">Project Preview</h2>
+                <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="lightbox-img-wrap">
+                <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer">
+            </div>
+        </div>
+    </div>
 
-    </script>
+    <!-- Clipboard Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
 </body>
 
 </html>
